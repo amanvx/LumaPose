@@ -9,7 +9,7 @@ partial class LumaPose : Form
     double T
     {
         get {
-            return clock.Elapsed.TotalSeconds;
+            return demoTime ?? clock.Elapsed.TotalSeconds;
         }
     }
     double start = -10, down = -1, last = -10, x, y, tx, ty, body;
@@ -266,8 +266,10 @@ partial class LumaPose : Form
                 app.CaptureFrame();
                 return;
             }
+            if (Array.IndexOf(args, "--demo") >= 0) { app.ExportDemo(); return; }
             Application.Run(app);
         }
     }
 }
+
 
