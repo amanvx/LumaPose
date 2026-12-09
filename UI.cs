@@ -96,6 +96,7 @@ partial class LumaPose
         };
         MouseDown += (o, e) =>
         {
+            if (e.Button != MouseButtons.Left) return;
             int X = (int)(e.X / Unit), H = (int)(e.Y / Unit);
             if (H < 54)
             {
@@ -320,4 +321,5 @@ partial class LumaPose
         }
     }
 }
+
 

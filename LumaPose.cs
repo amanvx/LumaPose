@@ -220,6 +220,7 @@ partial class LumaPose : Form
         Application.EnableVisualStyles();
         using (var app = new LumaPose())
         {
+            if (Array.IndexOf(args, "--test") >= 0) app.TestPoses();
             if (Array.IndexOf(args, "--test") >= 0)
             {
                 double slow = 0, fast = 0, sv = 0, fv = 0;
@@ -267,9 +268,11 @@ partial class LumaPose : Form
                 return;
             }
             if (Array.IndexOf(args, "--demo") >= 0) { app.ExportDemo(); return; }
+            app.EnablePoses();
             Application.Run(app);
         }
     }
 }
+
 
 
