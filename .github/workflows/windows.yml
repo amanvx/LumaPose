@@ -1,0 +1,19 @@
+name: Windows
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: .\build.cmd
+      - name: Exercise rendering and controls
+        run: |
+          $p = Start-Process .\LumaPose.exe --test -Wait -PassThru
+          exit $p.ExitCode
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LumaPose-Windows
+          path: LumaPose.exe
